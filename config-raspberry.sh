@@ -1139,18 +1139,18 @@ if [ "$LAST_STATE" -lt "19" ]; then
                     CONFIG_GRUPOS_VALIDOS="n"
                 fi
 
-                # Preguntar por notificaDisplay
+                # Preguntar por notificaDisplay (booleano: confirmar ya implica true)
                 if ask_confirm "Configurar notificaDisplay?"; then
                     CONFIG_NOTIFICA_DISPLAY="s"
-                    NOTIFICA_DISPLAY=$(ask_input "notificaDisplay (ej: true)")
+                    NOTIFICA_DISPLAY="true"
                 else
                     CONFIG_NOTIFICA_DISPLAY="n"
                 fi
 
-                # Preguntar por notificaDisplaySecundario
+                # Preguntar por notificaDisplaySecundario (booleano: confirmar ya implica true)
                 if ask_confirm "Configurar notificaDisplaySecundario?"; then
                     CONFIG_NOTIFICA_DISPLAY_SECUNDARIO="s"
-                    NOTIFICA_DISPLAY_SECUNDARIO=$(ask_input "notificaDisplaySecundario")
+                    NOTIFICA_DISPLAY_SECUNDARIO="true"
                 else
                     CONFIG_NOTIFICA_DISPLAY_SECUNDARIO="n"
                 fi
@@ -1292,10 +1292,8 @@ EOF
                     # Habilitar servicio
                     systemctl enable kiosk.service --now
 
-                    # Iniciar procesos PM2
+                    # Iniciar proceso PM2 (startup/save se hacen al final del paso 19)
                     pm2 start /home/pi/totem/api.js
-                    pm2 startup
-                    pm2 save
 
                     # Girar pantalla
                     echo "lcd_rotate=2" >> /boot/config.txt
@@ -1497,6 +1495,11 @@ END
             fi
         fi
     done
+
+    # Persistir los procesos PM2 iniciados en este paso (QR, antena, sensor, totem)
+    # para que sobrevivan a un reinicio del dispositivo.
+    pm2 startup
+    pm2 save
 
     save_state "19"
     log_message "Configuración completada exitosamente"
