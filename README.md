@@ -47,7 +47,7 @@ Los pasos 2 a 5 (contraseñas y hostname, con reinicio) son los mismos que en la
 | # | Qué hace |
 |---|----------|
 | 6 | DNS `8.8.8.8` / `8.8.4.4` (en `/etc/resolvconf.conf` para que no se pierda al renovar la IP) |
-| 7 | Clona `apireaderwtc` (repo `facte3`) en `/var/www/html/apireaderwtc` y `lecturascarrilwtc` en `/home/pi/lecturascarrilwtc` |
+| 7 | Clona `apireaderwtc` en `/var/www/html/apireaderwtc` y `lecturascarrilwtc` en `/home/pi/lecturascarrilwtc` |
 | 8 | Apache: `AllowOverride All`, `DocumentRoot` a `apireaderwtc/web`, `mod_rewrite` y reinicio |
 | 9 | Reglas udev para los puertos USB de los lectores |
 | 10 | Instala Node.js 6.14 y PM2 3.5.1 |
@@ -67,7 +67,7 @@ Además, antes de todo, el script:
 
 - Raspberry Pi con Raspberry Pi OS / Raspbian (probado en Buster y versiones posteriores).
 - Acceso a internet para instalar `gum`, clonar repos y actualizar paquetes.
-- Un **API token de Bitbucket** con permisos sobre `netmxteam` (reemplaza a los App Passwords, eliminados por Bitbucket). Se solicita por git al clonar los repos: `deviceqpassv1`, `nodescreen` y `lecturascarrilwtc` (normal), o `facte3` (apireaderwtc), `lecturascarrilwtc` y `nodescreen` (WTC).
+- Un **API token de Bitbucket** con permisos sobre `netmxteam` (reemplaza a los App Passwords, eliminados por Bitbucket). Se solicita por git al clonar los repos: `deviceqpassv1`, `nodescreen` y `lecturascarrilwtc` (normal), o `apireaderwtc`, `lecturascarrilwtc` y `nodescreen` (WTC).
 - Ejecutarse como **root** (`sudo`).
 
 ## Instalación

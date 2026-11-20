@@ -555,8 +555,7 @@ fi
 # ============================================================================
 
 # Antes se copiaban como .tar.gz desde el servidor; ahora se clonan de Bitbucket.
-# apireaderwtc vive en el repo facte3; se clona con el nombre de carpeta de siempre
-WTC_REPO_API="netmxteam/facte3.git"
+WTC_REPO_API="netmxteam/apireaderwtc.git"
 WTC_REPO_LECTURAS="netmxteam/lecturascarrilwtc.git"
 WTC_REPO_TOTEM="netmxteam/nodescreen.git"
 WTC_DIR_API="/var/www/html/apireaderwtc"
@@ -659,7 +658,7 @@ flujo_wtc() {
 
     # Paso 7: Clonar repos (reemplaza la copia y descompresion de los .tar.gz)
     if [ "$LAST_STATE" -lt "7" ]; then
-        log_message "Paso 7: Clonando apireaderwtc (repo facte3) y lecturascarrilwtc desde Bitbucket"
+        log_message "Paso 7: Clonando apireaderwtc y lecturascarrilwtc desde Bitbucket"
         wtc_clonar "$WTC_REPO_API" "$WTC_DIR_API" || exit 1
         wtc_clonar "$WTC_REPO_LECTURAS" "$WTC_DIR_LECTURAS" || exit 1
         # Al descomprimir como pi quedaban a nombre de pi; se mantiene igual.
